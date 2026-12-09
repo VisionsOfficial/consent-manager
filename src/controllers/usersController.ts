@@ -16,6 +16,7 @@ import Participant from "../models/Participant/Participant.model";
 import mongoose from "mongoose";
 import { string } from "joi";
 import { sendGuardianValidationRequest } from "../libs/emails/guardianship/notifyChild";
+import { buildPdiPageUrl } from "../utils/pdiLinks";
 
 const PENDING_GUARDIANSHIP_TTL_MS = 1000 * 60 * 60 * 48; // 48 hours
 const hashToken = (t: string) =>
@@ -321,7 +322,7 @@ export const registerUserIdentifier = async (
         email ||
         identifier ||
         "the account";
-      const validateUrl = `${process.env.PDI_ENDPOINT}/validate-guardianship?token=${rawToken}`;
+      const validateUrl = buildPdiPageUrl("validate-guardianship", rawToken);
       await sendGuardianValidationRequest({
         parentEmail: parent.email,
         parentName: `${parent.firstName ?? ""} ${parent.lastName ?? ""}`.trim(),
