@@ -23,6 +23,7 @@ import {
   notifyGuardianAction,
   sendGuardianInvite,
 } from "../libs/emails/guardianship/notifyChild";
+import { buildPdiPageUrl } from "../utils/pdiLinks";
 
 const CLAIM_TOKEN_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 
@@ -564,7 +565,7 @@ export const inviteChildCompletion = async (
     });
 
     const parent = await User.findById(req.user?.id).lean();
-    const claimUrl = `${process.env.PDI_ENDPOINT}/claim-account?token=${rawToken}`;
+    const claimUrl = buildPdiPageUrl("claim-account", rawToken);
 
     await sendGuardianInvite({
       childEmail: child.email,
